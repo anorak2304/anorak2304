@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shashwat Dave — Engineering Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+
+<style>
+:root{
+  --bg:    #F5F0E8;
+  --ink:   #0B1423;
+  --blue:  #0A4D8C;
+  --green: #1FA55B;
+  --rule:  rgba(11,20,35,.1);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+body::after{
+  content:'';
+  position:fixed;inset:0;z-index:9999;
+  pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  background-size:180px;
+  opacity:.55;
+  mix-blend-mode:multiply;
+}
+
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  pointer-events:none;
+  background-image:
+    linear-gradient(rgba(10,77,140,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(10,77,140,.03) 1px,transparent 1px);
+  background-size:60px 60px;
+  z-index:0;
+}
+
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--blue)}
+
+.side{
+  position:fixed;
+  left:0;top:0;bottom:0;
+  width:52px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  padding:40px 0;
+  z-index:200;
+  border-right:1px solid var(--rule);
+  background:var(--bg);
+}
+.side-brand{
+  writing-mode:vertical-rl;
+  font-family:'Syne',sans-serif;
+  font-size:.6rem;
+  font-weight:800;
+  letter-spacing:5px;
+  text-transform:uppercase;
+  color:var(--blue);
+  opacity:.55;
+  cursor:default;
+}
+.side-dots{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  align-items:center;
+}
+.sd{
+  width:7px;height:7px;
+  border-radius:50%;
+  border:1.5px solid rgba(10,77,140,.3);
+  background:transparent;
+  cursor:pointer;
+  transition:background .2s,border-color .2s,transform .2s;
+  position:relative;
+}
+.sd:hover,.sd.on{
+  background:var(--blue);
+  border-color:var(--blue);
+  transform:scale(1.4);
+}
+.sd::after{
+  content:attr(data-lbl);
+  position:absolute;
+  left:16px;top:50%;
+  transform:translateY(-50%);
+  white-space:nowrap;
+  font-size:.6rem;
+  font-weight:500;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--blue);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s;
+}
+.sd:hover::after{opacity:1}
+.side-count{
+  writing-mode:vertical-rl;
+  font-family:'Syne',sans-serif;
+  font-size:.58rem;
+  font-weight:700;
+  letter-spacing:2px;
+  color:rgba(10,77,140,.2);
+}
+
+.pg{margin-left:52px;position:relative;z-index:1}
+
+#s-hero{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 1px 340px;
+}
+
+#s-hero::after{
+  content:'';
+  position:absolute;
+  left:52px;top:0;bottom:0;
+  width:3px;
+  background:linear-gradient(180deg,var(--blue),var(--green));
+  pointer-events:none;
+}
+
+.hero-l{
+  padding:96px 72px 80px 72px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.hw{
+  position:absolute;
+  top:20px;right:20px;
+  font-family:'Syne',sans-serif;
+  font-size:18rem;
+  font-weight:800;
+  color:rgba(10,77,140,.03);
+  line-height:1;
+  pointer-events:none;
+  user-select:none;
+}
+
+.hero-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:.7rem;
+  font-weight:500;
+  letter-spacing:3.5px;
+  text-transform:uppercase;
+  color:var(--green);
+  margin-bottom:30px;
+  animation:fu .6s .1s both;
+}
+.hero-eyebrow::before{
+  content:'';
+  display:block;
+  width:36px;height:2px;
+  background:var(--green);
+}
+
+h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(3rem,5.5vw,6rem);
+  font-weight:800;
+  line-height:.94;
+  letter-spacing:-2px;
+  color:var(--ink);
+  margin-bottom:28px;
+  animation:fu .65s .2s both;
+}
+h1 em{
+  font-style:normal;
+  color:var(--blue);
+  display:block;
+}
+h1 small{
+  display:block;
+  font-size:clamp(1rem,2vw,1.7rem);
+  font-weight:400;
+  letter-spacing:.5px;
+  color:rgba(10,77,140,.4);
+  margin-top:10px;
+}
+
+/* [EDIT: BIO] */
+.bio{
+  font-size:1rem;
+  line-height:1.9;
+  color:rgba(11,20,35,.55);
+  max-width:480px;
+  margin-bottom:36px;
+  font-weight:300;
+  animation:fu .6s .35s both;
+}
+.bio strong{color:var(--ink);font-weight:500}
+
+.hcts{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:40px;
+  animation:fu .6s .48s both;
+}
+a.hc,div.hc{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:.78rem;
+  color:rgba(11,20,35,.5);
+  text-decoration:none;
+  padding:7px 15px;
+  border:1px solid var(--rule);
+  transition:color .2s,border-color .2s,background .2s;
+  letter-spacing:.2px;
+}
+a.hc:hover{
+  color:var(--blue);
+  border-color:rgba(10,77,140,.3);
+  background:rgba(10,77,140,.04);
+}
+a.hc svg,div.hc svg{flex-shrink:0;opacity:.5}
+a.hc:hover svg{opacity:1}
+
+.ctas{
+  display:flex;gap:14px;flex-wrap:wrap;
+  animation:fu .6s .58s both;
+}
+.btn-f{
+  font-family:'Syne',sans-serif;
+  font-size:.72rem;font-weight:700;
+  letter-spacing:2.5px;text-transform:uppercase;
+  padding:14px 32px;
+  background:var(--blue);color:#fff;
+  text-decoration:none;
+  border:2px solid var(--blue);
+  transition:background .2s,color .2s;
+}
+.btn-f:hover{background:transparent;color:var(--blue)}
+.btn-g{
+  font-family:'Syne',sans-serif;
+  font-size:.72rem;font-weight:700;
+  letter-spacing:2.5px;text-transform:uppercase;
+  padding:12px 30px;
+  background:transparent;color:var(--ink);
+  text-decoration:none;
+  border:2px solid var(--rule);
+  transition:border-color .2s;
+}
+.btn-g:hover{border-color:var(--ink)}
+
+.hero-div{background:var(--rule)}
+
+.hero-r{
+  padding:96px 40px 80px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:0;
+  border-left:1px solid var(--rule);
+}
+.hr-label{
+  font-family:'Syne',sans-serif;
+  font-size:.58rem;font-weight:800;
+  letter-spacing:4px;text-transform:uppercase;
+  color:rgba(10,77,140,.4);
+  margin-bottom:36px;
+  animation:fu .6s .3s both;
+}
+.stt{
+  padding:28px 0;
+  border-bottom:1px solid var(--rule);
+}
+.stt:first-of-type{border-top:1px solid var(--rule)}
+.stt-v{
+  font-family:'Syne',sans-serif;
+  font-size:3rem;font-weight:800;
+  line-height:1;margin-bottom:4px;
+}
+.cb{color:var(--blue)}
+.cg{color:var(--green)}
+.stt-l{
+  font-size:.7rem;color:rgba(11,20,35,.4);
+  letter-spacing:1.5px;text-transform:uppercase;
+}
+.stt:nth-child(1){animation:fu .55s .35s both}
+.stt:nth-child(2){animation:fu .55s .45s both}
+.stt:nth-child(3){animation:fu .55s .55s both}
+.stt:nth-child(4){animation:fu .55s .65s both}
+
+.sh{
+  display:flex;
+  align-items:baseline;
+  gap:20px;
+  padding:0 72px 24px;
+  border-bottom:1px solid var(--rule);
+}
+.sh-n{
+  font-family:'Syne',sans-serif;
+  font-size:5rem;font-weight:800;
+  line-height:1;
+  color:rgba(10,77,140,.08);
+  flex-shrink:0;user-select:none;
+}
+.sh-wrap{display:flex;flex-direction:column;gap:2px}
+.sh-kick{
+  font-size:.6rem;font-weight:600;
+  letter-spacing:4px;text-transform:uppercase;
+  color:var(--green);
+}
+.sh-title{
+  font-family:'Syne',sans-serif;
+  font-size:1.75rem;font-weight:800;
+  letter-spacing:-.5px;color:var(--ink);
+}
+
+#s-edu{padding:64px 0;border-bottom:1px solid var(--rule)}
+#s-edu .sh{margin-bottom:48px}
+
+/* [EDIT: EDUCATION] */
+.edu-row{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--rule);
+}
+.ec{
+  padding:44px 56px;
+  border-right:1px solid var(--rule);
+  position:relative;
+}
+.ec:last-child{border-right:none}
+.ec::after{
+  content:'';
+  position:absolute;
+  left:0;top:0;bottom:0;
+  width:0;
+  background:linear-gradient(180deg,var(--blue),var(--green));
+  transition:width .3s;
+}
+.ec:hover::after{width:2px}
+.ec-yr{
+  font-size:.66rem;font-weight:500;
+  letter-spacing:2.5px;text-transform:uppercase;
+  color:rgba(11,20,35,.3);
+  margin-bottom:14px;
+}
+.ec-deg{
+  font-family:'Syne',sans-serif;
+  font-size:1.05rem;font-weight:700;
+  line-height:1.35;color:var(--ink);
+  margin-bottom:8px;
+}
+.ec-inst{
+  font-size:.82rem;color:rgba(11,20,35,.4);
+  line-height:1.5;margin-bottom:24px;
+}
+.ec-sc{
+  font-family:'Syne',sans-serif;
+  font-size:2.8rem;font-weight:800;
+  color:var(--blue);line-height:1;
+}
+.ec-sl{
+  font-size:.65rem;letter-spacing:1px;
+  text-transform:uppercase;
+  color:rgba(11,20,35,.3);margin-top:3px;
+}
+
+/* ════════════════════════════════════════════════
+   PROJECTS — full-width alternating rows
+   ════════════════════════════════════════════════ */
+#s-proj{border-bottom:1px solid var(--rule)}
+#s-proj .sh{padding-top:64px;margin-bottom:0}
+
+/* [EDIT: PROJECTS] */
+.pr{
+  display:grid;
+  grid-template-columns:1.9fr 1px 1fr;
+  border-top:1px solid var(--rule);
+  transition:background .2s;
+}
+.pr:hover{background:rgba(10,77,140,.02)}
+.pr-main{padding:44px 72px}
+.pr-div{background:var(--rule)}
+.pr-meta{
+  padding:44px 44px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.pr-type{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:.62rem;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--green);
+  margin-bottom:14px;
+}
+.pr-type::before{
+  content:'';
+  width:18px;height:1.5px;
+  background:currentColor;
+}
+.pr-type.bt{color:var(--blue)}
+.pr-t{
+  font-family:'Syne',sans-serif;
+  font-size:1.4rem;font-weight:800;
+  line-height:1.2;color:var(--ink);
+  margin-bottom:14px;letter-spacing:-.3px;
+}
+.pr-d{
+  font-size:.88rem;line-height:1.85;
+  color:rgba(11,20,35,.5);font-weight:300;
+}
+.pr-d li{
+  list-style:none;
+  padding-left:18px;position:relative;
+  margin-bottom:6px;
+}
+.pr-d li::before{
+  content:'—';
+  position:absolute;left:0;
+  color:var(--blue);font-size:.75rem;opacity:.4;
+}
+.pr-date{
+  font-size:.68rem;font-weight:500;
+  letter-spacing:2px;text-transform:uppercase;
+  color:rgba(11,20,35,.28);
+  margin-bottom:16px;
+}
+.pr-tags{display:flex;flex-direction:column;gap:0}
+.pt{
+  font-size:.75rem;font-weight:400;
+  color:rgba(11,20,35,.45);
+  padding:6px 0;
+  border-bottom:1px solid var(--rule);
+  letter-spacing:.2px;
+}
+.pt:last-child{border-bottom:none}
+
+/* ════════════════════════════════════════════════
+   SKILLS — vertical list rows (no grid)
+   ════════════════════════════════════════════════ */
+#s-skills{border-bottom:1px solid var(--rule)}
+#s-skills .sh{padding-top:64px;margin-bottom:0}
+
+/* [EDIT: SKILLS] */
+.sk-list-section{
+  /* stacked rows, same as certs/projects */
+}
+.sk-row{
+  display:grid;
+  grid-template-columns:200px 1px 1fr;
+  border-top:1px solid var(--rule);
+  transition:background .2s;
+}
+.sk-row:hover{background:rgba(10,77,140,.02)}
+.sk-cat{
+  padding:36px 72px;
+  display:flex;
+  align-items:center;
+}
+.sk-cat-label{
+  font-family:'Syne',sans-serif;
+  font-size:1rem;font-weight:800;
+  color:var(--ink);letter-spacing:-.2px;
+}
+.sk-cat-label span{
+  display:block;
+  font-size:.58rem;font-weight:600;
+  letter-spacing:3.5px;text-transform:uppercase;
+  margin-bottom:4px;
+}
+.sk-cat-label span.c-blue{color:var(--blue)}
+.sk-cat-label span.c-green{color:var(--green)}
+.sk-div{background:var(--rule)}
+.sk-chips{
+  padding:36px 48px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+}
+.sk{
+  font-size:.8rem;font-weight:400;
+  color:var(--ink);
+  padding:6px 15px;
+  border:1px solid rgba(11,20,35,.11);
+  letter-spacing:.2px;
+  transition:background .18s,border-color .18s,color .18s;
+  cursor:default;
+}
+.sk:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.sk.g:hover{background:var(--green);border-color:var(--green)}
+
+/* ════════════════════════════════════════════════
+   CERTIFICATIONS
+   ════════════════════════════════════════════════ */
+#s-certs{border-bottom:1px solid var(--rule)}
+#s-certs .sh{padding-top:64px;margin-bottom:0}
+
+/* [EDIT: CERTS] */
+.ci{
+  display:grid;
+  grid-template-columns:80px 1fr auto;
+  align-items:center;
+  padding:26px 72px;
+  border-top:1px solid var(--rule);
+  transition:background .18s;
+}
+.ci:hover{background:rgba(10,77,140,.025)}
+.ci-n{
+  font-family:'Syne',sans-serif;
+  font-size:2.2rem;font-weight:800;
+  color:rgba(10,77,140,.1);line-height:1;
+}
+.ci-body{padding-right:40px}
+.ci-name{
+  font-family:'Syne',sans-serif;
+  font-size:.98rem;font-weight:700;
+  color:var(--ink);margin-bottom:3px;
+}
+.ci-org{font-size:.76rem;color:rgba(11,20,35,.38);letter-spacing:.5px}
+.ci-bdg{
+  font-size:.62rem;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--green);
+  border:1px solid rgba(31,165,91,.3);
+  padding:5px 12px;white-space:nowrap;
+}
+
+/* ════════════════════════════════════════════════
+   MISCELLANEOUS — vertical list rows (no grid)
+   ════════════════════════════════════════════════ */
+#s-misc{border-bottom:1px solid var(--rule)}
+#s-misc .sh{padding-top:64px;margin-bottom:0}
+
+/* [EDIT: MISC] */
+.mi-row{
+  display:grid;
+  grid-template-columns:1.9fr 1px 1fr;
+  border-top:1px solid var(--rule);
+  transition:background .2s;
+}
+.mi-row:hover{background:rgba(10,77,140,.02)}
+.mi-main{
+  padding:44px 72px;
+  position:relative;overflow:hidden;
+}
+.mi-wm{
+  position:absolute;
+  right:-10px;bottom:-20px;
+  font-size:8rem;
+  opacity:.03;
+  line-height:1;
+  user-select:none;pointer-events:none;
+  color:var(--blue);
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+}
+.mi-div{background:var(--rule)}
+.mi-meta{
+  padding:44px 44px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.mi-kick{
+  font-size:.62rem;font-weight:600;
+  letter-spacing:3.5px;text-transform:uppercase;
+  color:var(--blue);margin-bottom:10px;
+}
+.mi-title{
+  font-family:'Syne',sans-serif;
+  font-size:1.3rem;font-weight:800;
+  color:var(--ink);line-height:1.25;
+  letter-spacing:-.2px;
+}
+.mi-desc{
+  font-size:.88rem;line-height:1.85;
+  color:rgba(11,20,35,.5);font-weight:300;
+}
+.mi-tag{
+  font-size:.68rem;font-weight:500;
+  letter-spacing:2px;text-transform:uppercase;
+  color:rgba(11,20,35,.28);
+  margin-bottom:12px;
+}
+
+/* ════════════════════════════════════════════════
+   FOOTER
+   ════════════════════════════════════════════════ */
+footer{
+  border-top:2px solid var(--ink);
+  padding:36px 72px;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;gap:20px;
+}
+.ft-l{
+  font-size:.7rem;color:rgba(11,20,35,.32);
+  letter-spacing:.5px;
+}
+.ft-m{
+  font-family:'Syne',sans-serif;
+  font-size:.62rem;font-weight:800;
+  letter-spacing:4px;text-transform:uppercase;
+  color:var(--blue);text-align:center;
+}
+.ft-r{
+  display:flex;align-items:center;
+  justify-content:flex-end;gap:8px;
+  font-size:.66rem;font-weight:500;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--green);
+}
+.ft-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--green);
+  animation:blink 2.6s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+
+/* ════════════════════════════════════════════════
+   REVEAL ANIMATIONS
+   ════════════════════════════════════════════════ */
+.rv{
+  opacity:0;transform:translateY(28px);
+  transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);
+}
+.rv.in{opacity:1;transform:none}
+.rvl{
+  opacity:0;transform:translateX(-22px);
+  transition:opacity .6s ease,transform .6s ease;
+}
+.rvl.in{opacity:1;transform:none}
+
+@keyframes fu{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* ════════════════════════════════════════════════
+   RESPONSIVE
+   ════════════════════════════════════════════════ */
+@media(max-width:1024px){
+  .side{display:none}
+  .pg{margin-left:0}
+  #s-hero{grid-template-columns:1fr}
+  .hero-div,.hero-r{display:none}
+  .hero-l{padding:100px 32px 60px}
+  #s-hero::after{display:none}
+  .sh,.ci{padding-left:32px;padding-right:32px}
+  .pr-main{padding:36px 32px}
+  .pr-meta{padding:32px}
+  .ec{padding:32px 32px}
+  .sk-cat{padding:28px 32px}
+  .sk-chips{padding:28px 32px}
+  .mi-main{padding:36px 32px}
+  .mi-meta{padding:32px}
+  footer{grid-template-columns:1fr;padding:28px 32px;text-align:center}
+  .ft-r{justify-content:center}
+}
+@media(max-width:780px){
+  .edu-row{grid-template-columns:1fr}
+  .ec{border-right:none;border-bottom:1px solid var(--rule)}
+  .ec:last-child{border-bottom:none}
+  .pr{grid-template-columns:1fr}
+  .pr-div{display:none}
+  .pr-meta{border-top:1px solid var(--rule);padding:24px 32px}
+  .pr-tags{flex-direction:row;flex-wrap:wrap}
+  .pt{border:1px solid var(--rule);border-bottom:1px solid var(--rule)!important;padding:4px 10px}
+  .sk-row{grid-template-columns:1fr}
+  .sk-div{display:none}
+  .sk-cat{padding:24px 20px 8px}
+  .sk-chips{padding:12px 20px 24px}
+  .mi-row{grid-template-columns:1fr}
+  .mi-div{display:none}
+  .mi-meta{border-top:1px solid var(--rule);padding:24px 32px}
+  .ci{grid-template-columns:50px 1fr;padding:20px 24px}
+  .ci-bdg{display:none}
+  h1{font-size:2.8rem}
+  .sh-n{font-size:3.2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ── FIXED SIDE ANCHOR ── -->
+<aside class="side">
+  <!-- [EDIT: NAME] update initials -->
+  <span class="side-brand">[SD]</span>
+  <div class="side-dots">
+    <div class="sd on"  data-lbl="Intro"      data-t="s-hero"></div>
+    <div class="sd"     data-lbl="Education"  data-t="s-edu"></div>
+    <div class="sd"     data-lbl="Projects"   data-t="s-proj"></div>
+    <div class="sd"     data-lbl="Skills"     data-t="s-skills"></div>
+    <div class="sd"     data-lbl="Certs"      data-t="s-certs"></div>
+    <div class="sd"     data-lbl="Misc"       data-t="s-misc"></div>
+  </div>
+  <span class="side-count">06</span>
+</aside>
+
+<div class="pg">
+
+<!-- ══════════════════════════════════════════════
+     HERO
+     ══════════════════════════════════════════════ -->
+<section id="s-hero">
+  <div class="hero-l">
+    <div class="hw" aria-hidden="true">01</div>
+
+    <!-- [EDIT: TAGLINE] -->
+    <div class="hero-eyebrow">Electronics &amp; Communication Engineering</div>
+
+    <!-- [EDIT: NAME] -->
+    <h1>
+      SHASHWAT<br>
+      <em>DAVE</em>
+    </h1>
+
+    <!-- [EDIT: BIO] -->
+    <p class="bio">
+      Aspiring engineer with hands-on experience in
+      <strong>Embedded technologies and financial analysis</strong>.
+      Strong foundation in <strong>Verilog, MATLAB, and Finance</strong>,
+      along with carrying a passionate attitude towards the fiscal-end of the industry.
+    </p>
+
+    <!-- [EDIT: PHONE] [EDIT: EMAIL] [EDIT: LINKEDIN] -->
+    <div class="hcts">
+      <a href="tel:[YOUR PHONE]" class="hc">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 16.92V19a2 2 0 01-2.18 2A19.8 19.8 0 013 4.18 2 2 0 015 2h2.09a2 2 0 012 1.72c.13 1.05.35 2.08.67 3.07a2 2 0 01-.45 2.11L8.09 10.1a16 16 0 006.82 6.82l1.2-1.21a2 2 0 012.11-.45c.99.32 2.02.54 3.07.67A2 2 0 0122 17z"/>
+        </svg>
+        +91 9879897948
+      </a>
+      <a href="mailto:[YOUR EMAIL]" class="hc">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/>
+        </svg>
+        shashwatdave2006@gmail.com
+      </a>
+
+      <div class="hc">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+        Ahmedabad, Gujarat
+      </div>
+    </div>
+
+    <div class="ctas">
+      <a href="#s-proj" class="btn-f">View Projects</a>
+      <a href="mailto:shashwatdave2006@gmail.com" class="btn-g">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-div"></div>
+
+  <!-- [EDIT: STATS] -->
+  <div class="hero-r">
+    <div class="hr-label">At a Glance</div>
+    <div class="stt"><div class="stt-v cb">8.5</div><div class="stt-l">CGPA out of 10</div></div>
+    <div class="stt"><div class="stt-v cg">5</div><div class="stt-l">Technical Projects</div></div>
+    <div class="stt"><div class="stt-v cb">4</div><div class="stt-l">Certifications</div></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     EDUCATION
+     ══════════════════════════════════════════════ -->
+<section id="s-edu">
+  <div class="sh rvl">
+    <div class="sh-n">01</div>
+    <div class="sh-wrap">
+      <div class="sh-kick">Academic Background</div>
+      <div class="sh-title">Education</div>
+    </div>
+  </div>
+  <!--
+    [EDIT: EDUCATION] — copy an .ec block to add another degree.
+    Change year, degree name, institution, and score.
+  -->
+  <div class="edu-row">
+    <div class="ec rv">
+      <div class="ec-yr">2023 — 2027</div>
+      <div class="ec-deg">B.Tech — Electronics &amp;<br>Communication Engineering</div>
+      <div class="ec-inst">Pandit Deendayal Energy University<br>Gandhinagar, Gujarat</div>
+      <div class="ec-sc">8.5</div>
+      <div class="ec-sl">CGPA / 10.0</div>
+    </div>
+    <div class="ec rv">
+      <div class="ec-yr">2021 — 2023</div>
+      <div class="ec-deg">Higher Secondary Certificate<br>(Science — PCM)</div>
+      <div class="ec-inst">Navkar Public School<br>Ahmedabad, Gujarat</div>
+      <div class="ec-sc">60<span style="font-size:1.3rem">%</span></div>
+      <div class="ec-sl">Class XII</div>
+    </div>
+    <div class="ec rv">
+      <div class="ec-yr">2019 — 2021</div>
+      <div class="ec-deg">Secondary School<br>Certificate</div>
+      <div class="ec-inst">St. Xavier's High School, Loyola Hall<br>Ahmedabad, Gujarat</div>
+      <div class="ec-sc">85<span style="font-size:1.3rem">%</span></div>
+      <div class="ec-sl">Class X</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     PROJECTS
+     ══════════════════════════════════════════════ -->
+<section id="s-proj">
+  <div class="sh rvl">
+    <div class="sh-n">02</div>
+    <div class="sh-wrap">
+      <div class="sh-kick">Hardware & Embedded Work</div>
+      <div class="sh-title">Projects</div>
+    </div>
+  </div>
+
+  <!-- PROJECT 1 -->
+  <div class="pr rv">
+    <div class="pr-main">
+      <div class="pr-type">VLSI Design</div>
+      <div class="pr-t">4-Bit ALU Design & Simulation</div>
+      <ul class="pr-d">
+        <li>Designed a 4-bit Arithmetic Logic Unit in Verilog HDL supporting ADD, SUB, AND, OR, XOR, NOT operations.</li>
+        <li>Simulated and verified using Vivado with gate-level analysis.</li>
+      </ul>
+    </div>
+    <div class="pr-div"></div>
+    <div class="pr-meta">
+      <div class="pr-date">Feb 2025 — Apr 2025</div>
+      <div class="pr-tags">
+        <div class="pt">Verilog HDL</div>
+        <div class="pt">Vivado</div>
+        <div class="pt">Digital Logic</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT 2 -->
+  <div class="pr rv">
+    <div class="pr-main">
+      <div class="pr-type bt">Embedded Systems</div>
+      <div class="pr-t">Smart Agriculture Monitoring System</div>
+      <ul class="pr-d">
+        <li>Developed a smart agricultural monitoring system for the Smart India Hackathon.</li>
+        <li>Integrated Arduino with weather and soil sensors.</li>
+        <li>Designed PCB using KiCad and reached the national-level round.</li>
+      </ul>
+    </div>
+    <div class="pr-div"></div>
+    <div class="pr-meta">
+      <div class="pr-date">Aug 2025 — Nov 2025</div>
+      <div class="pr-tags">
+        <div class="pt">ESP32</div>
+        <div class="pt">Arduino C</div>
+        <div class="pt">KiCad PCB</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT 3 -->
+  <div class="pr rv">
+    <div class="pr-main">
+      <div class="pr-type">Signal Processing</div>
+      <div class="pr-t">Real-Time Audio Noise Filtering in MATLAB</div>
+      <ul class="pr-d">
+        <li>Implemented FIR and IIR filters to remove noise from audio signals.</li>
+        <li>Analyzed signal spectrum using MATLAB Signal Processing Toolbox.</li>
+      </ul>
+    </div>
+    <div class="pr-div"></div>
+    <div class="pr-meta">
+      <div class="pr-date">Feb 2024 — Apr 2024</div>
+      <div class="pr-tags">
+        <div class="pt">MATLAB</div>
+        <div class="pt">FIR/IIR Filters</div>
+        <div class="pt">Signal Processing</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT 4 -->
+  <div class="pr rv">
+    <div class="pr-main">
+      <div class="pr-type">RF Hardware</div>
+      <div class="pr-t">Wireless RF Antenna System</div>
+      <ul class="pr-d">
+        <li>Built a custom RF antenna circuit operating around 400 kHz.</li>
+        <li>Manually soldered the circuit and tested signal transmission and reception.</li>
+        <li>Achieved functional short-range RF communication.</li>
+      </ul>
+    </div>
+    <div class="pr-div"></div>
+    <div class="pr-meta">
+      <div class="pr-date">May 2024 — Jun 2024</div>
+      <div class="pr-tags">
+        <div class="pt">RF Circuits</div>
+        <div class="pt">PCB Hardware</div>
+        <div class="pt">Analog Electronics</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT 5 -->
+  <div class="pr rv">
+    <div class="pr-main">
+      <div class="pr-type bt">Security Research</div>
+      <div class="pr-t">GPS Spoofing Simulation & Detection</div>
+      <ul class="pr-d">
+        <li>Studied GPS spoofing attacks and detection algorithms.</li>
+        <li>Simulated spoofing and detection scenarios using MATLAB.</li>
+        <li>Analyzed algorithm reliability in simulated navigation environments.</li>
+      </ul>
+    </div>
+    <div class="pr-div"></div>
+    <div class="pr-meta">
+      <div class="pr-date">Oct 2025 — Dec 2025</div>
+      <div class="pr-tags">
+        <div class="pt">MATLAB</div>
+        <div class="pt">GPS Security</div>
+        <div class="pt">Signal Analysis</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SKILLS — list rows (same rhythm as projects/certs)
+     ══════════════════════════════════════════════ -->
+<section id="s-skills">
+  <div class="sh rvl">
+    <div class="sh-n">03</div>
+    <div class="sh-wrap">
+      <div class="sh-kick">Technical Side</div>
+      <div class="sh-title">Skills</div>
+    </div>
+  </div>
+
+  <!--
+    [EDIT: SKILLS] — copy a .sk-row to add a category.
+    Category label: change span text and class (c-blue / c-green).
+    Chips: add/remove .sk divs. Add class="sk g" for green hover.
+  -->
+  <div class="sk-list-section">
+
+    <div class="sk-row rv">
+      <div class="sk-cat">
+        <div class="sk-cat-label">
+          <span class="c-blue">Domain</span>
+          Hardware
+        </div>
+      </div>
+      <div class="sk-div"></div>
+      <div class="sk-chips">
+        <div class="sk">VLSI Design</div>
+        <div class="sk">PCB Design</div>
+        <div class="sk">Arduino / AVR</div>
+        <div class="sk">ESP8266 / ESP32</div>
+        <div class="sk">LoRa / RF Systems</div>
+        <div class="sk">Sensor Integration</div>
+        <div class="sk">Embedded Systems</div>
+      </div>
+    </div>
+
+    <div class="sk-row rv">
+      <div class="sk-cat">
+        <div class="sk-cat-label">
+          <span class="c-blue">Domain</span>
+          Software
+        </div>
+      </div>
+      <div class="sk-div"></div>
+      <div class="sk-chips">
+        <div class="sk">Verilog HDL</div>
+        <div class="sk">Python</div>
+        <div class="sk">MATLAB</div>
+        <div class="sk">C (basics)</div>
+        <div class="sk">AVR Assembly</div>
+        <div class="sk">LTSPICE Simulation</div>
+      </div>
+    </div>
+
+    <div class="sk-row rv">
+      <div class="sk-cat">
+        <div class="sk-cat-label">
+          <span class="c-blue">Domain</span>
+          Tools &amp; EDA
+        </div>
+      </div>
+      <div class="sk-div"></div>
+      <div class="sk-chips">
+        <div class="sk">Proteus</div>
+        <div class="sk">KiCad</div>
+        <div class="sk">LTspice</div>
+        <div class="sk">Git / GitHub</div>
+      </div>
+    </div>
+
+    <div class="sk-row rv">
+      <div class="sk-cat">
+        <div class="sk-cat-label">
+          <span class="c-green">Domain</span>
+          Soft Skills
+        </div>
+      </div>
+      <div class="sk-div"></div>
+      <div class="sk-chips">
+        <div class="sk g">Research</div>
+        <div class="sk g">Leadership</div>
+        <div class="sk g">Human Resources Management</div>
+        <div class="sk g">Teamwork</div>
+        <div class="sk g">Documentation</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     CERTIFICATIONS
+     ══════════════════════════════════════════════ -->
+<section id="s-certs">
+  <div class="sh rvl">
+    <div class="sh-n">04</div>
+    <div class="sh-wrap">
+      <div class="sh-kick">Verified Learning</div>
+      <div class="sh-title">Certifications</div>
+    </div>
+  </div>
+  <!--
+    [EDIT: CERTS] — copy a .ci block to add more.
+    Remove .ci-bdg div if no distinction badge.
+  -->
+  <div class="ci rv">
+    <div class="ci-n">01</div>
+    <div class="ci-body">
+      <div class="ci-name">Basics of Incubation and Enterpreneurship</div>
+      <div class="ci-org">NPTEL — Indian Institute of Technology</div>
+    </div>
+    <div class="ci-bdg">Top 1% · 100%</div>
+  </div>
+  <div class="ci rv">
+    <div class="ci-n">02</div>
+    <div class="ci-body">
+      <div class="ci-name">Advanced Semiconductor Device Design, Simulation &amp; Circuit Implementation</div>
+      <div class="ci-org">PDPU — Pandit Deendayal Energy University</div>
+    </div>
+  </div>
+  <div class="ci rv">
+    <div class="ci-n">04</div>
+    <div class="ci-body">
+      <div class="ci-name">Arduino for Beginners — 2024 Complete Course</div>
+      <div class="ci-org">Udemy</div>
+    </div>
+  </div>
+  <div class="ci rv">
+    <div class="ci-n">05</div>
+    <div class="ci-body">
+      <div class="ci-name">MATLAB Onramp</div>
+      <div class="ci-org">MathWorks</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     MISCELLANEOUS — list rows (same rhythm as projects)
+     ══════════════════════════════════════════════ -->
+<section id="s-misc">
+  <div class="sh rvl">
+    <div class="sh-n">05</div>
+    <div class="sh-wrap">
+      <div class="sh-kick">Beyond the Classroom</div>
+      <div class="sh-title">Miscellaneous</div>
+    </div>
+  </div>
+
+  <!--
+    [EDIT: MISC] — copy a .mi-row block to add more items.
+    Change mi-kick (category), mi-title, mi-desc, and mi-wm (watermark char).
+    mi-meta right panel: change mi-tag (date/context) and mi-title.
+  -->
+
+  <div class="mi-row rv">
+    <div class="mi-main">
+      <div class="mi-wm" aria-hidden="true">◆</div>
+      <div class="pr-type bt">Community Service</div>
+      <div class="pr-t" style="font-size:1.3rem">CSSI Summer Internship — Vidhyadaan, Ahmedabad</div>
+      <p class="pr-d" style="display:block;padding-left:0">
+        Taught and provided guidance to poor children, hwo were deficit of basic education.
+        Students ranging from classes 2-10 were attended to.
+        Arranged a drive to enroll more underpriviledged children from the slums of Vasna, Ahmedabad.
+      </p>
+    </div>
+    <div class="mi-div"></div>
+    <div class="mi-meta">
+      <div class="mi-tag">June 2024</div>
+      <div class="mi-kick">Teaching and mentorship of underpriviledged students in poor financial conditions. </div>
+    </div>
+  </div>
+
+  <!--
+    Add more misc rows here:
+    <div class="mi-row rv">
+      <div class="mi-main">
+        <div class="mi-wm">◇</div>
+        <div class="pr-type">[CATEGORY]</div>
+        <div class="pr-t" style="font-size:1.3rem">[TITLE]</div>
+        <p class="pr-d" style="display:block;padding-left:0">[DESCRIPTION]</p>
+      </div>
+      <div class="mi-div"></div>
+      <div class="mi-meta">
+        <div class="mi-tag">[DATE]</div>
+        <div class="mi-kick">[CONTEXT]</div>
+      </div>
+    </div>
+  -->
+
+</section>
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+     ══════════════════════════════════════════════ -->
+<footer>
+  <!-- [EDIT: NAME] -->
+  <div class="ft-l">ECE · 2023–2027</div>
+  <div class="ft-m">Engineering Portfolio</div>
+  <div class="ft-r"><div class="ft-dot"></div>Defy The Limits.</div>
+</footer>
+
+</div><!-- /pg -->
+
+<script>
+  // ── Scroll reveals ──
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.07});
+
+  [
+    '.edu-row .ec','.pr','.sk-list-section .sk-row',
+    '.ci','.mi-row','.sh','.rvl'
+  ].forEach(sel => {
+    document.querySelectorAll(sel).forEach((el,i) => {
+      el.style.transitionDelay = (i * 60) + 'ms';
+    });
+  });
+  document.querySelectorAll('.rv,.rvl').forEach(el => io.observe(el));
+
+  // ── Dot nav active state ──
+  const ids  = ['s-hero','s-edu','s-proj','s-skills','s-certs','s-misc'];
+  const dots = document.querySelectorAll('.sd');
+  const sio  = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        dots.forEach(d => d.classList.toggle('on', d.dataset.t === e.target.id));
+      }
+    });
+  }, {threshold:0.35});
+  ids.forEach(id => { const el = document.getElementById(id); if(el) sio.observe(el); });
+
+  dots.forEach(d => {
+    d.addEventListener('click', () => {
+      const t = document.getElementById(d.dataset.t);
+      if(t) t.scrollIntoView({behavior:'smooth'});
+    });
+  });
+</script>
+</body>
+</html>
